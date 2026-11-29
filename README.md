@@ -1,48 +1,116 @@
-# SmartLCA Mine
+<div align="center">
 
-An environmental intelligence MVP focusing on:
-1. Satellite Mining Monitoring (NDVI mock implementation)
-2. Product Waste Scanner (ML-based classification simulation)
-3. Eco-friendly Product Marketplace (Alternative suggestions and gamification)
+<img src="./assets/logo.svg" alt="SmartLCA Mine Logo" width="100%" />
 
-## Setup Instructions
+<br/><br/>
 
-Since `flutter` might not be in your PATH, follow these steps to build the project on a machine where Flutter is installed.
+![Flutter](https://img.shields.io/badge/Flutter-Dart-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Express%20API-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Gemini AI](https://img.shields.io/badge/Gemini%20AI-Waste%20Scanner-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![OpenStreetMap](https://img.shields.io/badge/Maps-flutter__map%20%2F%20OSM-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white)
 
-### 1. Requirements
-- Flutter SDK (`>=3.0.0`)
-- Android Studio / Xcode
+</div>
 
-### 2. Getting Started
-1. Clone or copy this complete project folder (`smart_lca_mine`).
-2. Open terminal in the `smart_lca_mine` directory.
-3. Run `flutter pub get` to install all dependencies (Provider, fl_chart, google_maps_flutter, etc.).
-4. Run `flutter run` to start the app on an Android emulator or physical device.
+---
 
-### 3. Firebase Configuration
-To replace the mock data with actual Firebase backend:
-1. Create a project on the [Firebase Console](https://console.firebase.google.com/).
-2. Enable **Authentication** and **Cloud Firestore**.
-3. Use FlutterFire CLI to configure the app:
-   ```bash
-   dart pub global activate flutterfire_cli
-   flutterfire configure
-   ```
-4. In `lib/main.dart`, uncomment:
-   ```dart
-   WidgetsFlutterBinding.ensureInitialized();
-   await Firebase.initializeApp();
-   ```
+## Overview
 
-### 4. API Keys (Production)
-- **Google Maps**: Add your Google Maps API Key in `android/app/src/main/AndroidManifest.xml` and `ios/Runner/AppDelegate.swift`.
-- **Google Earth Engine**: Integrate Earth Engine REST API using a service account for live satellite imagery bounds.
+**SmartLCA Mine** is a cross-platform environmental intelligence and sustainability application built with **Flutter (`lib/`)**, a **Node.js/Express backend (`backend/`)**, **Firebase Firestore**, **Gemini AI**, and **OpenStreetMap (`flutter_map` + `latlong2`)**. It brings together satellite mining monitoring, AI-assisted waste classification, bilingual localization (English & Hindi), and an EcoCoins sustainability marketplace.
 
-## Features Developed
-- [x] Splashes & Dashboards with EcoCoins Gamification
-- [x] Mining Monitor with fl_chart visualization
-- [x] Product Scanner matching barcodes to database and awarding points
-- [x] Google Maps Recycling Center Locator
-- [x] Eco Swap Store allowing simulated purchases
+### Key Features
 
-Enjoy building a sustainable future! 🌿
+- **Satellite Mining Monitoring (NDVI)**: Tracks vegetation health indices via the Express backend NDVI endpoints (`backend/index.js`).
+- **AI Product Waste Scanner**: Uses `google_generative_ai` (Gemini) to classify waste/products and suggest sustainable alternatives.
+- **Interactive Recycling Hub Map**: Maps 20+ Pune recycling centers using `flutter_map`, `latlong2`, and Esri/OpenStreetMap tiles.
+- **Eco-Friendly Marketplace & Gamification**: Rewards verified sustainable actions with EcoCoins and interactive charts (`fl_chart`).
+- **Bilingual Support**: English and Hindi localization configured via `l10n.yaml` and `lib/l10n/`.
+
+---
+
+## Multi-Tier System Architecture Diagram
+
+```mermaid
+flowchart LR
+    App["Flutter Client\n(lib/screens · providers · l10n EN/HI)"] --> Map["OpenStreetMap / Esri\n(flutter_map + latlong2)"]
+    App --> AI["Gemini AI\n(google_generative_ai)"]
+    App --> API["Node.js / Express Backend\n(backend/index.js)"]
+    App --> FB[("Firebase Firestore\nUsers · Products · EcoCoins")]
+```
+
+## Core Workflow Diagram
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant F as Flutter App
+    participant G as Gemini AI
+    participant E as Express NDVI API
+    U->>F: Scan Product / Open Satellite Monitor
+    F->>G: Classify Material & Eco-Alternatives
+    G-->>F: Sustainability Score & Tips
+    F->>E: Request NDVI Vegetation Metrics
+    E-->>F: Zone Health Data + Chart Telemetry
+    F-->>U: Display Recycling Map & Award EcoCoins
+```
+
+---
+
+## Project Structure
+
+```text
+smart-lca/
+├── assets/
+│   └── logo.svg
+├── lib/
+│   ├── l10n/           # English & Hindi ARB localization files
+│   ├── models/         # Data models
+│   ├── providers/      # Provider state management
+│   ├── screens/        # App screens (scanner, map, NDVI, marketplace)
+│   ├── services/       # Gemini, Firebase & API services
+│   ├── utils/
+│   ├── widgets/
+│   └── main.dart
+├── backend/
+│   ├── index.js        # Express REST & NDVI API server
+│   └── package.json
+├── test/
+├── pubspec.yaml
+└── README.md
+```
+
+---
+
+## Quick Start
+
+### 1. Start the Express Backend
+```bash
+cd backend
+npm install
+node index.js
+```
+
+### 2. Run the Flutter App
+```bash
+flutter pub get
+flutter run
+```
+
+*(Ensure `flutterfire configure` is completed for Firebase Firestore integration.)*
+
+---
+
+## Reference Links
+
+- [Flutter Documentation](https://docs.flutter.dev/)
+- [Google Generative AI (`google_generative_ai`) Package](https://pub.dev/packages/google_generative_ai)
+- [flutter_map & OpenStreetMap Documentation](https://docs.fleaflet.dev/)
+- [Express.js Documentation](https://expressjs.com/)
+- [Firebase for Flutter](https://firebase.google.com/docs/flutter/setup)
+
+---
+
+## Author
+
+**Vinayak Shingare** — 3rd Year BCA @ MIT ACSC, Alandi, Pune  
+[GitHub](https://github.com/vinayakshingare-ops) · [LinkedIn](https://www.linkedin.com/in/vinayak-shingare-25b922339)
